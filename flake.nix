@@ -12,11 +12,21 @@
 	};
 
 	outputs = { self, nix-darwin, home-manager, ... }: {
-    darwinConfigurations."my-mac" =
+    darwinConfigurations."tart-macos" =
       nix-darwin.lib.darwinSystem {
         modules = [
           home-manager.darwinModules.home-manager
           ./darwin.nix
+          ./users/tart-admin.nix
+        ];
+      };
+
+    darwinConfigurations."Jacquelines-MBP" =
+      nix-darwin.lib.darwinSystem {
+        modules = [
+          home-manager.darwinModules.home-manager
+          ./darwin.nix
+          ./users/mathieulj.nix
         ];
       };
   };
