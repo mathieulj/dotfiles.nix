@@ -1,6 +1,5 @@
 [user]
 	email = "Mathieu.Letendre-Jauniaux@agilebits.com"
-	name = "Mathieu Letendre-Jauniaux"
 	signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDCSFkqPAYyG8oOvLRnj85bf2Ocj43iQrKhaMIkalOL4"
 
 [core]

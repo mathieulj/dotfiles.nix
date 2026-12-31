@@ -100,5 +100,9 @@
         };
       };
     };
+    ssh.settings."github.com" = {
+      hostname = "github.com";
+      user = "git";
+    };
   };
 }
