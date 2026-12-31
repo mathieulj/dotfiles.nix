@@ -33,7 +33,7 @@
             home-manager.users.admin = {
               home.stateVersion = "26.11";
               imports = [
-                ./hm-modules/terminal.nix
+                ./hm-modules/terminal
               ];
             };
           })
@@ -60,7 +60,7 @@
             home-manager.users.mathieulj = {
               home.stateVersion = "26.11";
               imports = [
-                ./hm-modules/terminal.nix
+                ./hm-modules/terminal
                 ./hm-modules/coder.nix
                 ./hm-modules/vcs-common.nix
                 ./hm-modules/vcs-personal.nix

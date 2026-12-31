@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 let
-  myLib = import ../lib { inherit lib;};
+  myLib = import ../../lib { inherit lib;};
 in
 {
   home.packages = with pkgs; [
@@ -18,7 +18,7 @@ in
 
   home.file = with myLib; {
     "Library/Application Support/com.mitchellh.ghostty/config.ghostty".text =
-      template ./terminal/config.ghostty
+      template ./config.ghostty
         { "$$FISH$$" = (toString pkgs.fish) + "/bin/fish"; };
   };
 
