@@ -9,7 +9,6 @@
     rustup
     tokei
     vbindiff
-    wabt
   ];
   programs = {
     bacon = {
