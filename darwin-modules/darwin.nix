@@ -1,7 +1,6 @@
 { pkgs, ... }:
 {
   nixpkgs.hostPlatform = "aarch64-darwin";
-  system.stateVersion = 7;
 
   nix = {
     package = pkgs.lix;
@@ -10,9 +9,12 @@
       "nix-command flakes";
   };
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    backupFileExtension = "hm-backup";
+  programs = {
+    _1password.enable = true;
+    # Running the beta instead of stable for now
+    #_1password-gui.enable = true;
   };
+
+  nixpkgs.config.allowUnfree = true;
+  security.pam.services.sudo_local.touchIdAuth = true;
 }

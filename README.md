@@ -7,10 +7,11 @@ Dotfiles are my own and only public to share knowledge and inspire others. Hints
 ### macOS
 
 1. Install Nix (ex. via [the Lix installer](https://lix.systems/install/)).
-2. `sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#the-machine-hostname`
-3. Edit configs to suit your needs
-4. `sudo darwin-rebuild switch --flake .#the-machine-hostname`
-5. goto 3
+2. Install homebrew https://brew.sh/
+3. `sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#the-machine-hostname`
+4. Edit configs to suit your needs
+5. `sudo darwin-rebuild switch --flake .#the-machine-hostname`
+6. goto 4
 
 ### nixOS
 

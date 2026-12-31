@@ -1,0 +1,95 @@
+{ pkgs, ... }: {
+  programs = {
+    difftastic = {
+      enable = true;
+      git.enable = true;
+      jujutsu.enable = true;
+      options = {
+        background = "dark";
+        color = "always";
+        display = "side-by-side";
+      };
+    };
+
+    mergiraf = {
+      enable = true;
+      enableGitIntegration = true;
+      enableJujutsuIntegration = true;
+    };
+
+    git = {
+      enable = true;
+      attributes = [ "* merge=mergiraf" ];
+      signing.format = "openpgp";
+      settings = {
+        alias = {
+          patch = "diff --no-ext-diff";
+          lg = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative";
+          rb = "rebase --fork-point origin/main --onto origin/main";
+          pf = "push --force-with-lease";
+          refs = "for-each-ref --sort=-committerdate --count=10 refs/heads/";
+        };
+        color.ui = true;
+        commit.gpgSign = true;
+        core.editor = "nvim";
+        gpg.format = "ssh";
+        "gpg \"ssh\"" = {
+          allowedSignersFile = "~/.ssh/allowed_signers";
+          program =
+            if pkgs.stdenv.hostPlatform.isLinux then
+              "/opt/1Password/TODO"
+            else
+              "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+        };
+        init.defaultBranch = "main";
+        merge.tool = "mergiraf";
+        pull.rebase = true;
+        push.autoSetupRemote = true;
+        rebase.autosquash = true;
+        rerere.enabled = true;
+        tag.gpgSign = true;
+        user.name = "Mathieu Letendre-Jauniaux";
+
+        #"include".path = "/..."
+      };
+      #hooks.pre-commit = config/git-hooks/pre-commit;
+    };
+
+    jujutsu = {
+      enable = true;
+      settings = {
+        ui = {
+          default-command = [
+            "log"
+            "--reversed"
+          ];
+          merge-editor = "mergiraf";
+        };
+        user.name = "Mathieu Letendre-Jauniaux";
+        revset-aliases = {
+          "immutable_heads()" = "builtin_immutable_heads() | (trunk().. & ~mine())";
+        };
+        git = {
+          private-commits = "description(glob:'wip:*') | description(glob:'private:*')";
+        };
+        remotes = {
+          origin = {
+            auto-local-bookmark = true;
+          };
+        };
+        templates = {
+          git_push_bookmark = "'mathieulj/push-' ++ change_id.short()";
+        };
+        signing = {
+          behavior = "own";
+          backend = "ssh";
+          backends.ssh.program =
+            if pkgs.stdenv.hostPlatform.isLinux then
+              "/opt/1Password/TODO"
+            else
+              "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";
+        };
+      };
+    };
+  };
+}
