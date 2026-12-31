@@ -50,6 +50,15 @@
         tag.gpgSign = true;
         user.name = "Mathieu Letendre-Jauniaux";
 
+        "url \"git@github.com:\"".insteadOf = [
+         	# Force ssh over HTTP
+          "https://github.com/"
+          # Normalize to a specific ssh format to avoid duplicating
+          # conditionals below
+          "git://git@github.com/"
+          "git+ssh://git@github.com/"
+          "ssh://git@github.com/"
+        ];
         #"include".path = "/..."
       };
       #hooks.pre-commit = config/git-hooks/pre-commit;
