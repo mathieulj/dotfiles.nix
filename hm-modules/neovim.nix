@@ -52,7 +52,12 @@
           },
         }
 
+        vim.cmd [[setlocal spell spelllang=en_us]]
+
+        vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
         vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+
+        vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
         vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
         vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
@@ -131,66 +136,27 @@
       '';
       plugins = with pkgs.vimPlugins; [
         {
+          plugin = leap-nvim;
+          config = ''
+            require('leap').add_default_mappings()
+            vim.keymap.set({ 'n', 'x', 'o' }, 's',  '<Plug>(leap)')
+            vim.keymap.set('n',               'S',  '<Plug>(leap-from-window)')
+            vim.keymap.set({ 'n', 'x', 'o' }, 'gs', '<Plug>(leap-visit)')
+
+            -- Treeselect
+            vim.keymap.set({ 'x', 'o' }, 'an', function()
+              require('leap.treesitter').select {
+                opts = require('leap.user').with_traversal_keys('n', 'N')
+              }
+            end)
+          '';
+        }
+        {
           plugin = guess-indent-nvim;
           config = "require('guess-indent').setup {}";
         }
         {
-          plugin = gitsigns-nvim;
-          config = ''
-            require('gitsigns').setup {
-              signs = {
-                add = { text = '+' },
-                change = { text = '~' },
-                delete = { text = '_' },
-                topdelete = { text = '‾' },
-                changedelete = { text = '~' },
-                untracked    = { text = '┆' },
-              },
-              -- gitsigns.nvim's recommended keymaps:
-              on_attach = function(bufnr)
-                local gitsigns = require 'gitsigns'
-                -- Navigation
-                vim.keymap.set('n', ']c', function()
-                  if vim.wo.diff then
-                    vim.cmd.normal { ']c', bang = true }
-                  else
-                    gitsigns.nav_hunk 'next'
-                  end
-                end, { desc = 'Jump to next git [c]hange', buf = bufnr })
 
-                vim.keymap.set('n', '[c', function()
-                  if vim.wo.diff then
-                    vim.cmd.normal { '[c', bang = true }
-                  else
-                    gitsigns.nav_hunk 'prev'
-                  end
-                end, { desc = 'Jump to previous git [c]hange', buf = bufnr })
-
-                -- Visual mode actions
-                vim.keymap.set('v', '<leader>hs', function() gitsigns.stage_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'git [s]tage hunk', buf = bufnr })
-                vim.keymap.set('v', '<leader>hr', function() gitsigns.reset_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'git [r]eset hunk', buf = bufnr })
-                -- Normal mode actions
-                vim.keymap.set('n', '<leader>hs', gitsigns.stage_hunk, { desc = 'git [s]tage hunk', buf = bufnr })
-                vim.keymap.set('n', '<leader>hr', gitsigns.reset_hunk, { desc = 'git [r]eset hunk', buf = bufnr })
-                vim.keymap.set('n', '<leader>hS', gitsigns.stage_buffer, { desc = 'git [S]tage buffer', buf = bufnr })
-                vim.keymap.set('n', '<leader>hR', gitsigns.reset_buffer, { desc = 'git [R]eset buffer', buf = bufnr })
-                vim.keymap.set('n', '<leader>hp', gitsigns.preview_hunk, { desc = 'git [p]review hunk', buf = bufnr })
-                vim.keymap.set('n', '<leader>hi', gitsigns.preview_hunk_inline, { desc = 'git preview hunk [i]nline', buf = bufnr })
-                vim.keymap.set('n', '<leader>hb', function() gitsigns.blame_line { full = true } end, { desc = 'git [b]lame line', buf = bufnr })
-                vim.keymap.set('n', '<leader>hd', gitsigns.diffthis, { desc = 'git [d]iff against index', buf = bufnr })
-                vim.keymap.set('n', '<leader>hD', function() gitsigns.diffthis '~' end, { desc = 'git [D]iff against last commit', buf = bufnr })
-                vim.keymap.set('n', '<leader>hQ', function() gitsigns.setqflist 'all' end, { desc = 'git hunk [Q]uickfix list (all files in repo)', buf = bufnr })
-                vim.keymap.set('n', '<leader>hq', gitsigns.setqflist, { desc = 'git hunk [q]uickfix list (all changes in this file)', buf = bufnr })
-                -- Toggles
-                vim.keymap.set('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = '[T]oggle git show [b]lame line', buf = bufnr })
-                vim.keymap.set('n', '<leader>tw', gitsigns.toggle_word_diff, { desc = '[T]oggle git intra-line [w]ord diff', buf = bufnr })
-                -- Text object
-                vim.keymap.set({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'text object [i]nside [h]unk', buf = bufnr })
-              end,
-            }
-          '';
-        }
-        {
           plugin = which-key-nvim;
           config = ''
             require('which-key').setup {
@@ -206,21 +172,21 @@
           '';
         }
         {
-          plugin = tokyonight-nvim;
+          plugin = catppuccin-nvim;
           config = ''
-            require('tokyonight').setup {
-              styles = {
-                comments = { italic = false },
-              },
-            }
-
-            vim.cmd.colorscheme 'tokyonight-night'
+            vim.g.catppuccin_flavour = 'macchiato' -- latte, frappe, macchiato, mocha
+            vim.cmd.colorscheme 'catppuccin'
           '';
         }
+        # NOTE: Dependency of todo-comments-nvim and others
+        plenary-nvim
         {
           plugin = todo-comments-nvim;
           config = ''
-            require('todo-comments').setup { signs = false }
+            require('todo-comments').setup({
+              signs = true,
+              sign_priority = 900,
+            })
           '';
         }
         {
@@ -230,11 +196,46 @@
             MiniIcons.mock_nvim_web_devicons()
 
             local statusline = require 'mini.statusline'
-            statusline.setup { use_icons = true }
+            statusline.setup()
             statusline.section_location = function() return '%2l:%-2v' end
+
+            require('mini.diff').setup({
+              view = {
+                style = 'sign',
+              }
+            })
+
+            require('mini.files').setup()
+            vim.keymap.set('n', '<leader>e', function() require('mini.files').open(vim.api.nvim_buf_get_name(0)) end, { desc = 'Open file [E]xplorer' })
+
+            require('mini.starter').setup()
           '';
         }
-        plenary-nvim
+        {
+          plugin = bufferline-nvim;
+          config = ''
+            require("bufferline").setup({
+              options = {
+                diagnostics = "nvim_lsp",
+                separator_style = "slant"
+              }
+            })
+          '';
+        }
+        {
+          plugin = trouble-nvim;
+          config = ''
+            require('trouble').setup()
+            vim.keymap.set('n', '<leader>td', "<cmd>Trouble diagnostics toggle<cr>", { desc = '[T]oggle trouble [d]iagnostics' })
+            vim.keymap.set('n', '<leader>tD', "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = '[T]oggle trouble buffer [D]iagnostics' })
+            vim.keymap.set('n', '<leader>ts', "<cmd>Trouble symbols toggle focus=false<cr>", { desc = '[T]oggle trouble [s]ymbols' })
+            vim.keymap.set('n', '<leader>tl', "<cmd>Trouble lsp toggle focus=false win.position=right<cr>", { desc = '[T]oggle trouble [l]sp' })
+            vim.keymap.set('n', '<leader>tL', "<cmd>Trouble loclist toggle<cr>", { desc = '[T]oggle trouble [L]ocation list' })
+            vim.keymap.set('n', '<leader>tq', "<cmd>Trouble qflist toggle<cr>", { desc = '[T]oggle trouble [q]uickfix list' })
+          '';
+        }
+        telescope-ui-select-nvim
+        telescope-fzf-native-nvim
         {
           plugin = telescope-nvim;
           config = ''
@@ -296,23 +297,21 @@
             vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = '[S]earch [N]eovim files' })
           '';
         }
-        telescope-ui-select-nvim
-        telescope-fzf-native-nvim
         {
           plugin = fidget-nvim;
-          config = "require('fidget').setup {}";
+          config = "require('fidget').setup()";
         }
         nvim-lspconfig
         {
           plugin = mason-nvim;
-          config = "require('mason').setup {}";
+          config = "require('mason').setup()";
         }
         {
           plugin = mason-lspconfig-nvim;
           config = ''
-            require('mason-lspconfig').setup {
+            require('mason-lspconfig').setup({
               automatic_enable = false,
-            }
+            })
           '';
         }
         {

@@ -4,6 +4,8 @@
     deno
     kubectl
     mirrord
+    nodejs
+    pnpm
     rustup
     tokei
     vbindiff
