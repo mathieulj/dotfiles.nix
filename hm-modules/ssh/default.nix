@@ -1,4 +1,8 @@
 { pkgs, ... }: {
+  home.file = {
+   ".ssh/pi.personal.pub".source = ./pi.personal.pub;
+  };
+
   programs = {
     ssh = {
       enable = true;
@@ -17,7 +21,7 @@
             if pkgs.stdenv.hostPlatform.isLinux then
               "/opt/1Password/TODO"
             else
-              "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
+              "\"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock\"";
         };
         "pi" = {
           hostname = "192.168.1.10";

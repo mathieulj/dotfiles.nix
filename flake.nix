@@ -61,10 +61,10 @@
               home.stateVersion = "26.11";
               imports = [
                 ./hm-modules/terminal
+                ./hm-modules/ssh
                 ./hm-modules/coder.nix
                 ./hm-modules/vcs-common.nix
                 ./hm-modules/vcs-personal
-                ./hm-modules/ssh.nix
                 ./hm-modules/misc.nix
                 ./hm-modules/neovim.nix
               ];
