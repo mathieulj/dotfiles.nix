@@ -1,4 +1,8 @@
 { ... }: {
+  home.file = {
+    ".ssh/github.personal.pub".source = ./github.personal.pub;
+  };
+
   programs = {
     jujutsu.settings = {
       user.email = "MathieuLJ@gmail.com";

@@ -63,7 +63,7 @@
                 ./hm-modules/terminal
                 ./hm-modules/coder.nix
                 ./hm-modules/vcs-common.nix
-                ./hm-modules/vcs-personal.nix
+                ./hm-modules/vcs-personal
                 ./hm-modules/ssh.nix
                 ./hm-modules/misc.nix
                 ./hm-modules/neovim.nix
