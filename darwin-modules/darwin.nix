@@ -10,7 +10,6 @@
   };
 
   programs = {
-    _1password.enable = true;
     # Running the beta instead of stable for now
     #_1password-gui.enable = true;
   };

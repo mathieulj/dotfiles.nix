@@ -4,6 +4,7 @@ let
 in
 {
   home.packages = with pkgs; [
+    _1password-cli
     dust
     htop
     httpie
@@ -13,7 +14,6 @@ in
     sd
     tealdeer
     watchexec
-    yq-go
   ];
 
   home.file = with myLib; {
