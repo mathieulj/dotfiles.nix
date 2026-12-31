@@ -64,6 +64,7 @@
                 ./hm-modules/ssh
                 ./hm-modules/vcs-common
                 ./hm-modules/vcs-personal
+                ./hm-modules/zed
                 ./hm-modules/coder.nix
                 ./hm-modules/misc.nix
                 ./hm-modules/neovim.nix
