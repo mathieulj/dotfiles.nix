@@ -1,4 +1,8 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }:
+let
+  myLib = import ../lib { inherit lib;};
+in
+{
   home.packages = with pkgs; [
     dust
     htop
@@ -12,8 +16,10 @@
     yq-go
   ];
 
-  home.sessionVariables = {
-    #EDITOR = "vim";
+  home.file = with myLib; {
+    "Library/Application Support/com.mitchellh.ghostty/config.ghostty".text =
+      template ./terminal/config.ghostty
+        { "$$FISH$$" = (toString pkgs.fish) + "/bin/fish"; };
   };
 
   programs = {

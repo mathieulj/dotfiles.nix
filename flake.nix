@@ -48,6 +48,7 @@
           ./darwin-modules/homebrew.nix
           ./darwin-modules/home-manager.nix
           ./darwin-modules/fonts.nix
+          ./darwin-modules/terminal.nix
           ({...} : {
             system.stateVersion = 7;
             system.primaryUser = "mathieulj";

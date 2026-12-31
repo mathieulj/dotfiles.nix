@@ -1,0 +1,26 @@
+keybind = global:f4=toggle_quick_terminal
+keybind = f12=toggle_fullscreen
+
+background-opacity = 0.90
+background-opacity-cells = true
+
+font-family = "Menlo"
+font-family = "Inconsolata LGC Nerd Font Mono"
+font-family = "FiraCode Nerd Font Mono"
+#theme = "catppuccin-latte"
+#theme = "catppuccin-frappe"
+
+#theme = "BlulocoDark"
+#theme = "BlulocoLight"
+
+
+#theme = "GruvboxDark"
+#theme = "GruvboxLightHard"
+
+macos-icon = "xray"
+macos-option-as-alt = left
+
+#quick-terminal-position = right
+
+command = $$FISH$$ --login --interactive
+shell-integration-features = ssh-terminfo,ssh-env
