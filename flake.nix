@@ -62,9 +62,9 @@
               imports = [
                 ./hm-modules/terminal
                 ./hm-modules/ssh
-                ./hm-modules/coder.nix
-                ./hm-modules/vcs-common.nix
+                ./hm-modules/vcs-common
                 ./hm-modules/vcs-personal
+                ./hm-modules/coder.nix
                 ./hm-modules/misc.nix
                 ./hm-modules/neovim.nix
               ];

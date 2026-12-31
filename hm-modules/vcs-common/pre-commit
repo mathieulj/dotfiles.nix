@@ -1,0 +1,27 @@
+#!/usr/bin/env fish
+
+set changed_js (git diff --cached --merge-base --diff-filter=d --name-only -- '*.ts' '*.tsx' '*.js' '*.jsx')
+if set -q changed_js[1]
+        printf 'Checking formating javascript changes in%s\n' (printf ' "%s"' $changed_js)
+        if ! pnpx prettier --check -- $changed_js
+                exit 1
+        end
+end
+
+if test (uname) = "Darwin"
+        set changed_swift (git diff --cached --merge-base --diff-filter=d --name-only -- '*.swift')
+        if set -q changed_swift[1]
+                printf 'Checking formating swift changes in%s\n' (printf ' "%s"' $changed_swift)
+                if ! swiftformat --lint $changed_swift
+                        exit 1
+                end
+        end
+end
+
+set changed_rs (git diff --cached --merge-base --diff-filter=d --name-only -- '*.rs')
+if set -q changed_rs[1]
+        printf 'Checking formating Rust changes in%s\n' (printf ' "%s"' $changed_rs)
+        if ! rustfmt --edition 2024 --check $changed_rs
+                exit 1
+        end
+end

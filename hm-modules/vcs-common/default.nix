@@ -61,7 +61,7 @@
         ];
         #"include".path = "/..."
       };
-      #hooks.pre-commit = config/git-hooks/pre-commit;
+      hooks.pre-commit = ./pre-commit;
     };
 
     jujutsu = {
