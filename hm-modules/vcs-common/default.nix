@@ -1,4 +1,7 @@
 { pkgs, ... }: {
+  home.file.".ssh/allowed_signers".text = ''
+    mathieulj@gmail.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDxpR+cRjJsj4ta5bFWB42ww+vzpYAc36qM9y8Qxmf+H
+  '';
   programs = {
     difftastic = {
       enable = true;
