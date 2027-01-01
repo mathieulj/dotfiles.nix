@@ -62,6 +62,7 @@
               imports = [
                 ./hm-modules/terminal
                 ./hm-modules/ssh
+                ./hm-modules/ssh-personal
                 ./hm-modules/vcs-common
                 ./hm-modules/vcs-personal
                 ./hm-modules/zed
